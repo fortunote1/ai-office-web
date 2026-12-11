@@ -140,5 +140,14 @@ window.addEventListener('load', function () {
   }
 });
 </script>
+<script>
+/* 스크린샷용: 해시에 chat 이 있으면 채팅 탭으로 */
+setTimeout(function () {
+  if (/chat/.test(location.hash)) {
+    var b = document.querySelector('.tab[data-tab="chat"]');
+    if (b) b.click();
+  }
+}, 600);
+</script>
 </body>
 </html>
