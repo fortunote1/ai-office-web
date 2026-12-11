@@ -633,11 +633,14 @@
 
     applyMode();
 
-    var session = loadSession();
+    var configReady = !!(CONFIG.GOOGLE_CLIENT_ID && CONFIG.RELAY_URL);
+    var session = configReady ? loadSession() : null;
     if (session) {
       state.session = session;
       enterApp();
     } else {
+      $('#app-view').hidden = true;
+      $('#login-view').hidden = false;
       initGoogle();
     }
   }
