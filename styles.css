@@ -189,11 +189,15 @@ button, input, textarea, select { font: inherit; color: inherit; }
   flex-direction: column;
   max-width: 760px;
   margin: 0 auto;
+  height: 100vh;
+  height: 100dvh;
   padding: 12px 14px calc(14px + env(safe-area-inset-bottom));
   gap: 10px;
+  overflow: hidden;
 }
 
 .app-header {
+  flex: none;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -206,6 +210,7 @@ button, input, textarea, select { font: inherit; color: inherit; }
 #who { display: block; }
 
 .tabs {
+  flex: none;
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 6px;
@@ -231,8 +236,11 @@ button, input, textarea, select { font: inherit; color: inherit; }
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.07);
 }
 
-.panel { display: none; flex-direction: column; gap: 12px; min-height: 0; }
+.panel { display: none; flex-direction: column; gap: 12px; min-height: 0; flex: 1 1 auto; }
 .panel.active { display: flex; }
+
+#panel-desk { overflow-y: auto; overscroll-behavior: contain; }
+#panel-chat { overflow: hidden; }
 
 /* ───────────────────────── 비서실 지시 ───────────────────────── */
 .desk-form { padding: 16px; }
@@ -293,15 +301,15 @@ button, input, textarea, select { font: inherit; color: inherit; }
 .desk-item .waiting { margin: 8px 0 0; color: var(--muted); font-size: 14px; }
 
 /* ───────────────────────── 채팅방 ───────────────────────── */
-.chat-actions { display: flex; align-items: center; gap: 8px; padding: 0 2px; }
+.chat-actions { flex: none; display: flex; align-items: center; gap: 8px; padding: 0 2px; }
 
 .chat-log {
   display: flex;
   flex-direction: column;
   gap: 12px;
   padding: 6px 2px 12px;
-  min-height: 300px;
-  max-height: calc(100vh - 330px);
+  flex: 1 1 auto;
+  min-height: 0;
   overflow-y: auto;
   overscroll-behavior: contain;
 }
@@ -386,6 +394,7 @@ button, input, textarea, select { font: inherit; color: inherit; }
 }
 
 .status-line {
+  flex: none;
   display: flex;
   align-items: center;
   gap: 8px;
@@ -405,16 +414,16 @@ button, input, textarea, select { font: inherit; color: inherit; }
 @keyframes pulse { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
 
 .composer {
-  position: sticky;
-  bottom: 0;
   display: flex;
   flex-direction: column;
   gap: 8px;
   padding: 12px;
+  margin-top: auto;
   background: var(--card);
   border: 1px solid var(--line);
   border-radius: 18px;
   box-shadow: var(--shadow);
+  flex: none;
 }
 
 .composer-top { display: flex; align-items: center; gap: 8px; }
@@ -490,7 +499,6 @@ button, input, textarea, select { font: inherit; color: inherit; }
   .login-card { padding: 22px 18px; border-radius: 18px; }
   .login-card h1 { font-size: 20px; }
   .bubble-wrap { max-width: 84%; }
-  .chat-log { max-height: calc(100vh - 350px); min-height: 240px; }
   .composer { padding: 10px; border-radius: 16px; }
   .seg { padding: 7px 8px; font-size: 12.5px; }
   .composer-top { flex-wrap: wrap; }
