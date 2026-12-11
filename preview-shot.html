@@ -13,8 +13,12 @@
 </head>
 <body>
 <div class="frames">
-  <div class="frame"><div class="cap">지시 탭 · 390px</div><iframe src="preview.html#desk"></iframe></div>
-  <div class="frame"><div class="cap">채팅방 · 390px (자동 회의 4턴)</div><iframe src="preview.html#chat"></iframe></div>
+  <div class="frame"><div class="cap" id="cap">390px</div><iframe id="frame" src="preview.html#desk-single"></iframe></div>
 </div>
+<script>
+  var hash = (location.hash || '#desk-single').replace('#', '');
+  document.getElementById('frame').src = 'preview.html#' + hash;
+  document.getElementById('cap').textContent = '390px · ' + hash;
+</script>
 </body>
 </html>

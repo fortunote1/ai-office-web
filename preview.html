@@ -111,6 +111,9 @@
     }
   ];
 
+  sessionStorage.setItem('aiOffice.mode', /meeting/.test(location.hash) ? 'meeting' : 'single');
+  sessionStorage.setItem('aiOffice.turns', '4');
+
   sessionStorage.setItem('aiOffice.session', JSON.stringify({
     token: 'preview-token', email: 'preview@example.com', expiresAt: Date.now() + 3600 * 1000
   }));
@@ -131,21 +134,9 @@
 <script src="app.js"></script>
 <script>
 window.addEventListener('load', function () {
-  var want = (location.hash || '#desk').replace('#', '');
-  if (want !== 'desk') {
-    setTimeout(function () {
-      var button = document.querySelector('.tab[data-tab="' + want + '"]');
-      if (button) button.click();
-      if (want === 'meeting') {
-        var seg = document.querySelector('.seg[data-mode="meeting"]');
-        if (seg) seg.click();
-      }
-    }, 400);
-  } else {
-    setTimeout(function () {
-      var seg = document.querySelector('.seg[data-mode="meeting"]');
-      if (seg) seg.click();
-    }, 400);
+  if (/chat/.test(location.hash)) {
+    var button = document.querySelector('.tab[data-tab="chat"]');
+    if (button) button.click();
   }
 });
 </script>
