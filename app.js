@@ -144,6 +144,7 @@
     if (window.google && google.accounts && google.accounts.id) {
       try { google.accounts.id.disableAutoSelect(); } catch (err) { /* noop */ }
     }
+    if (!CONFIG.GOOGLE_CLIENT_ID || !CONFIG.RELAY_URL) showSetupWarning();
   }
 
   // ────────────────────────────────────────────────────────── 로그인 화면
