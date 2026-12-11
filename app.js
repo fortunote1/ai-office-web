@@ -492,9 +492,9 @@
     var input = $('#chat-input');
     var hint = $('#chat-hint');
     if (state.mode === 'meeting') {
-      input.placeholder = '회의 주제를 입력하세요 (예: 12월 부수입 루틴 점검)';
-      hint.textContent = state.turns + '턴 회의 · 뮤즈가 시작해 ' + state.turns + '번째 답변까지 번갈아 이어가요 · ' +
-        '마지막은 ' + (state.turns % 2 === 0 ? '피클AI' : '뮤즈') + ' 마무리';
+      input.placeholder = '회의 주제를 입력하세요';
+      hint.textContent = state.turns + '턴 회의 · 마지막은 ' +
+        (state.turns % 2 === 0 ? '피클AI' : '뮤즈') + ' 마무리';
     } else {
       var target = $('#chat-target').value === 'pickle' ? '피클AI' : '뮤즈';
       input.placeholder = target + '에게 한 번만 물어보세요';
