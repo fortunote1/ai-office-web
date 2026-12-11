@@ -17,7 +17,7 @@
 </div>
 <script>
   var hash = (location.hash || '#desk-single').replace('#', '');
-  document.getElementById('frame').src = 'preview.html#' + hash;
+  document.getElementById('frame').src = 'preview.html?v=' + Date.now() + '#' + hash;
   document.getElementById('cap').textContent = '390px · ' + hash;
 </script>
 </body>
