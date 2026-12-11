@@ -18,6 +18,9 @@
 
 * { box-sizing: border-box; }
 
+/* hidden 속성이 레이아웃 규칙(flex 등)에 덮이지 않게 합니다. */
+[hidden] { display: none !important; }
+
 html, body {
   margin: 0;
   padding: 0;
